@@ -1,0 +1,10 @@
+{
+	"name": "ClaudeBridge",
+	"display_name": "Claude Bridge",
+	"description": "Lets Claude Code drive Pixelorama over a token-protected local socket (127.0.0.1 only).",
+	"author": "pixelorama-bridge",
+	"version": "0.1.0",
+	"license": "MIT",
+	"nodes": ["Main.tscn"],
+	"supported_api_versions": [10]
+}

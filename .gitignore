@@ -1,0 +1,28 @@
+# Local tooling and work notes (never published)
+.claude/
+.superpowers/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# Build output and scratch
+dist/
+build/
+scratch/
+*.tmp
+*.pytest-backup
+
+# Editors and operating systems
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini

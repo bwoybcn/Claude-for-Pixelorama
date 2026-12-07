@@ -1,0 +1,41 @@
+[project]
+name = "pixelorama-mcp"
+version = "0.1.0"
+description = "MCP server that lets Claude Code drive a running Pixelorama through the ClaudeBridge extension"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+dependencies = [
+    "mcp>=2.3,<3",
+    "pillow>=13.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/bwoybcn/Claude-for-Pixelorama"
+Repository = "https://github.com/bwoybcn/Claude-for-Pixelorama"
+Issues = "https://github.com/bwoybcn/Claude-for-Pixelorama/issues"
+
+[project.scripts]
+pixelorama-mcp = "pixelorama_mcp.__main__:main"
+
+[dependency-groups]
+dev = [
+    "pytest",
+]
+
+[build-system]
+requires = ["uv_build>=0.10,<0.11"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["scripts", "src"]
+markers = [
+    "integration: launches the real Pixelorama (deselected by default; run with -m integration)",
+    "integration_eval: launches the real Pixelorama with the run-GDScript escape hatch on (deselected by default; run on its own with -m integration_eval)",
+    "integration_restart: quits and relaunches the real Pixelorama to check that the extension survives a restart (deselected by default; run on its own with -m integration_restart)",
+    "integration_mcp: drives the real Pixelorama only through the pixelorama-mcp server over stdio, as Claude Code does (deselected by default; run on its own with -m integration_mcp)",
+    "dialog_test: opens and closes a Pixelorama dialog itself (exempt from the no-new-dialog check)",
+]
+addopts = "-m 'not integration and not integration_eval and not integration_restart and not integration_mcp'"
