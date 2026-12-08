@@ -1,9 +1,8 @@
 """MCP pixelorama_draw_pixels: the wire call it makes and what it refuses."""
 
 import pytest
-
 from conftest import call_tool, call_tool_error
-from draw_helpers import CLEAR, RED, big_canvas, canvas, patch_of
+from draw_helpers import CLEAR, RED, patch_of
 
 
 def test_draw_pixels_sends_mask_patch(canvas):

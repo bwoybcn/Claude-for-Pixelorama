@@ -8,10 +8,10 @@ from typing import Any
 
 import anyio
 import pytest
+from fake_bridge import FakeBridge, FakeError
 from mcp import Client, StdioServerParameters
 from mcp.types import TextContent
 
-from fake_bridge import FakeBridge, FakeError
 from pixelorama_mcp import server, settings
 from pixelorama_mcp.client import BridgeClient
 

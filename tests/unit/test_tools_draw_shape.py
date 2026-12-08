@@ -1,9 +1,9 @@
 """MCP pixelorama_draw_shape: the wire calls it makes and what it refuses."""
 
 import pytest
-
 from conftest import call_tool, call_tool_error
-from draw_helpers import big_canvas, canvas, opaque_positions, patch_of
+from draw_helpers import opaque_positions, patch_of
+
 from pixelorama_mcp import raster
 
 

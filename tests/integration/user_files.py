@@ -17,11 +17,11 @@ __all__ = [
     "backup_path",
     "leftover_backup_problem",
     "leftover_settings_backup_problem",
-    "stale_marker_problem",
     "protect",
     "protect_settings",
     "restore",
     "restore_settings",
+    "stale_marker_problem",
 ]
 
 ABSENT_MARKER = b"# pytest: there was no config.ini before the run"

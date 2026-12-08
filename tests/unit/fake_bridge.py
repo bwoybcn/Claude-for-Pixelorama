@@ -10,7 +10,7 @@ import threading
 from collections.abc import Callable
 from pathlib import Path
 from types import TracebackType
-from typing import Any
+from typing import Any, Self
 
 import pixelorama_mcp
 
@@ -78,7 +78,7 @@ class FakeBridge:
         self._clients: list[socket.socket] = []
         self._lock = threading.Lock()
 
-    def __enter__(self) -> "FakeBridge":
+    def __enter__(self) -> Self:
         self.start()
         return self
 

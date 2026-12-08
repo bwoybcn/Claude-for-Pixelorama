@@ -12,10 +12,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-import pytest
-
 import install
 import install_register
+import pytest
 from install_config import remove_extension_key, set_extension_enabled
 from pack import PROJECT_ROOT
 

@@ -4,8 +4,8 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-
 from conftest import call_tool, call_tool_error
+
 from pixelorama_mcp import launch
 from pixelorama_mcp.errors import BridgeError
 

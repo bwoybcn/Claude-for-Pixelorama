@@ -3,15 +3,17 @@
 import base64
 from collections.abc import Iterator
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import anyio
 import pytest
+from fake_bridge import DEAD_PID, FakeBridge, FakeError, write_discovery
 from mcp import Client
 from mcp.server.mcpserver import Image
 from mcp.types import ImageContent, TextContent
 
-from fake_bridge import DEAD_PID, FakeBridge, FakeError, write_discovery
+if TYPE_CHECKING:
+    from draw_helpers import Canvas
 
 __all__ = ["DEAD_PID", "FakeError", "call_tool", "call_tool_error", "write_discovery"]
 
@@ -113,6 +115,26 @@ def fake_2048(tmp_user_dir: Path) -> Iterator[FakeBridge]:
     """A fake bridge with a 2048x2048 canvas that is entirely clear."""
     with FakeBridge(tmp_user_dir, read_handlers(2048, 2048)) as bridge:
         yield bridge
+
+
+@pytest.fixture
+def canvas(tmp_user_dir: Path) -> Iterator["Canvas"]:
+    """An 8x8 clear canvas behind a fake bridge."""
+    from draw_helpers import Canvas  # draw_helpers imports this module
+
+    state = Canvas()
+    with FakeBridge(tmp_user_dir, state.handlers()):
+        yield state
+
+
+@pytest.fixture
+def big_canvas(tmp_user_dir: Path) -> Iterator["Canvas"]:
+    """A 2100x2100 canvas: more pixels than one drawing call may send (1024x1024)."""
+    from draw_helpers import Canvas  # draw_helpers imports this module
+
+    state = Canvas(2100, 2100)
+    with FakeBridge(tmp_user_dir, state.handlers()):
+        yield state
 
 
 @pytest.fixture(autouse=True)

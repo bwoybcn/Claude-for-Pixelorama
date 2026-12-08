@@ -1,16 +1,15 @@
-"""Shared parts of the drawing-tool unit tests: a fake canvas behind a fake bridge."""
+"""Shared parts of the drawing-tool unit tests: a fake bridge's canvas and patch readers.
 
-from collections.abc import Iterator
-from pathlib import Path
+The ``canvas`` and ``big_canvas`` fixtures that put a Canvas behind a fake bridge are in conftest.
+"""
+
 from typing import Any
 
-import pytest
-
 from conftest import image_reply
-from fake_bridge import FakeBridge
+
 from pixelorama_mcp.codec import Patch
 
-__all__ = ["BLACK", "CLEAR", "RED", "Canvas", "big_canvas", "canvas", "opaque_positions", "patch_of"]
+__all__ = ["BLACK", "CLEAR", "RED", "Canvas", "opaque_positions", "patch_of"]
 
 RED = (255, 0, 0, 255)
 BLACK = (0, 0, 0, 255)
@@ -97,22 +96,6 @@ class Canvas:
             "history.undo": record("history.undo", lambda _p: self.undo_result),
             "history.redo": record("history.redo", lambda _p: self.redo_result),
         }
-
-
-@pytest.fixture
-def canvas(tmp_user_dir: Path) -> Iterator[Canvas]:
-    """An 8x8 clear canvas behind a fake bridge."""
-    state = Canvas()
-    with FakeBridge(tmp_user_dir, state.handlers()):
-        yield state
-
-
-@pytest.fixture
-def big_canvas(tmp_user_dir: Path) -> Iterator[Canvas]:
-    """A 2100x2100 canvas: more pixels than one drawing call may send (1024x1024)."""
-    state = Canvas(2100, 2100)
-    with FakeBridge(tmp_user_dir, state.handlers()):
-        yield state
 
 
 def patch_of(params: dict[str, Any]) -> Patch:

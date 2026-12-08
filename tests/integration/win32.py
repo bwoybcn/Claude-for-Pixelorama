@@ -20,23 +20,29 @@ user32.IsIconic.argtypes = [wintypes.HWND]
 user32.GetForegroundWindow.restype = wintypes.HWND
 
 
+def _engine_windows(pid: int) -> list[int]:
+    """Handles of the process's visible Godot "Engine" class windows."""
+    found: list[int] = []
+
+    def visit(hwnd: int, _lparam: int) -> bool:
+        owner = wintypes.DWORD()
+        user32.GetWindowThreadProcessId(hwnd, ctypes.byref(owner))
+        if owner.value == pid and user32.IsWindowVisible(hwnd):
+            name = ctypes.create_unicode_buffer(256)
+            user32.GetClassNameW(hwnd, name, 256)
+            if name.value == "Engine":
+                found.append(hwnd)
+        return True
+
+    user32.EnumWindows(_EnumProc(visit), 0)
+    return found
+
+
 def find_main_window(pid: int, timeout: float = 10.0) -> int:
     """Return the handle of the process's main (Godot "Engine" class) window."""
     deadline = time.monotonic() + timeout
     while True:
-        found: list[int] = []
-
-        def visit(hwnd: int, _lparam: int) -> bool:
-            owner = wintypes.DWORD()
-            user32.GetWindowThreadProcessId(hwnd, ctypes.byref(owner))
-            if owner.value == pid and user32.IsWindowVisible(hwnd):
-                name = ctypes.create_unicode_buffer(256)
-                user32.GetClassNameW(hwnd, name, 256)
-                if name.value == "Engine":
-                    found.append(hwnd)
-            return True
-
-        user32.EnumWindows(_EnumProc(visit), 0)
+        found = _engine_windows(pid)
         if found:
             return found[0]
         if time.monotonic() > deadline:

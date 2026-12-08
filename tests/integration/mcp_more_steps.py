@@ -4,9 +4,8 @@ on what it did, so a parameter name that drifts between tool and extension fails
 
 from pathlib import Path
 
-from PIL import Image
-
 from mcp_driver import Driver
+from PIL import Image
 
 __all__ = ["frames_and_layers", "palettes_and_pixels", "projects_and_ids"]
 

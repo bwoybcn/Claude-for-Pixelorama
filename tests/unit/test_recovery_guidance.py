@@ -7,14 +7,14 @@ from pathlib import Path
 
 import doctor
 import pytest
-
 from conftest import call_tool
 from fake_bridge import FakeBridge
+
 from pixelorama_mcp import launch as launcher
 from pixelorama_mcp import paths
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "integration"))
-import user_files  # noqa: E402
+import user_files
 
 STORE = Path("C:/Users/x/AppData/Local/Packages/Claude_abc/LocalCache/Roaming/pixelorama")
 RESTORE = "RestoreSessionConfirmationDialog"
