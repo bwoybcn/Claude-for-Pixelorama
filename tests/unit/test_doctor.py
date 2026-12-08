@@ -5,13 +5,13 @@ import os
 import zipfile
 from pathlib import Path
 
-import pytest
-
 import doctor
 import install
+import pytest
 from fake_bridge import FakeBridge
-from pixelorama_mcp.errors import BridgeError
 from test_install import FakeClaude
+
+from pixelorama_mcp.errors import BridgeError
 
 
 @pytest.fixture(autouse=True)

@@ -16,10 +16,10 @@ import anyio
 import pytest
 from mcp import Client
 from mcp.types import ImageContent
-from PIL import Image
-
 from mcp_driver import Driver, grid_colors, png_size, readme_tools, server_params
 from mcp_more_steps import frames_and_layers, palettes_and_pixels, projects_and_ids
+from PIL import Image
+
 from pixelorama_mcp import paths
 from pixelorama_mcp.client import BridgeClient, pid_alive, read_discovery
 from pixelorama_mcp.errors import BridgeError

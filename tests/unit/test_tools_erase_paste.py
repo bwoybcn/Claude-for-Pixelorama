@@ -3,11 +3,9 @@
 from pathlib import Path
 
 import pytest
-from PIL import Image
-
 from conftest import call_tool, call_tool_error
-from draw_helpers import RED, big_canvas, canvas, opaque_positions, patch_of
-
+from draw_helpers import RED, opaque_positions, patch_of
+from PIL import Image
 
 # --- erase -----------------------------------------------------------------------------
 

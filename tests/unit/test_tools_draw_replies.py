@@ -4,13 +4,12 @@ from typing import Any
 
 import anyio
 import pytest
+from conftest import call_tool, call_tool_error
+from draw_helpers import Canvas
+from fake_bridge import FakeBridge, FakeError
 from mcp import Client
 
-from conftest import call_tool, call_tool_error
-from draw_helpers import Canvas, canvas
-from fake_bridge import FakeBridge, FakeError
 from pixelorama_mcp import server
-
 
 # --- the result text -------------------------------------------------------------------
 

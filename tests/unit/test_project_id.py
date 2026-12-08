@@ -11,11 +11,11 @@ from typing import Any
 
 import anyio
 import pytest
+from conftest import _run, call_tool_error, read_handlers
+from fake_bridge import FakeBridge
 from mcp import Client
 from PIL import Image
 
-from conftest import call_tool_error, read_handlers, _run
-from fake_bridge import FakeBridge
 from pixelorama_mcp import server
 from pixelorama_mcp.client import BridgeClient
 

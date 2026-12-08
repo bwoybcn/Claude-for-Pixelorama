@@ -4,7 +4,6 @@ from typing import Any
 
 import anyio
 import pytest
-
 from conftest import call_tool, call_tool_error, describe_reply, read_handlers
 from fake_bridge import FakeBridge, FakeError
 

@@ -1,9 +1,8 @@
 """MCP pixelorama_fill: reading the cel, the flood, the region and what it writes."""
 
 import pytest
-
 from conftest import call_tool, call_tool_error, image_reply
-from draw_helpers import BLACK, CLEAR, RED, Canvas, big_canvas, canvas, opaque_positions, patch_of
+from draw_helpers import BLACK, CLEAR, RED, Canvas, opaque_positions, patch_of
 from fake_bridge import FakeBridge
 
 
@@ -185,3 +184,5 @@ def test_fill_uses_the_origin_the_read_reply_gives(tmp_user_dir):
     with FakeBridge(tmp_user_dir, handlers):
         call_tool("pixelorama_fill", {"x": 3, "y": 3, "color": "#f00", "region": [2, 2, 4, 4]})
     p = state.puts[0]
+    assert (p["x"], p["y"], p["width"], p["height"]) == (2, 2, 4, 4)
+    assert opaque_positions(p) == {(x, y) for x in range(2, 6) for y in range(2, 6)}

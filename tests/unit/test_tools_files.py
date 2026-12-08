@@ -5,10 +5,10 @@ from typing import Any
 
 import anyio
 import pytest
-from mcp import Client
-
 from conftest import call_tool, call_tool_error, describe_reply, image_reply
 from fake_bridge import FakeBridge, FakeError
+from mcp import Client
+
 from pixelorama_mcp import server
 from pixelorama_mcp.tools import files
 from pixelorama_mcp.tools.files import FILE_TIMEOUT

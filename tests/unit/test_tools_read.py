@@ -7,11 +7,17 @@ from typing import Any
 
 import anyio
 import pytest
+from conftest import (
+    call_tool,
+    call_tool_error,
+    describe_reply,
+    image_reply,
+    read_handlers,
+)
+from fake_bridge import FakeBridge, FakeError
 from mcp import Client, StdioServerParameters
 from mcp.server.mcpserver import MCPServer
 
-from conftest import call_tool, call_tool_error, describe_reply, image_reply, read_handlers
-from fake_bridge import FakeBridge, FakeError
 from pixelorama_mcp import launch as launcher
 from pixelorama_mcp import server
 from pixelorama_mcp.codec import png_to_patch
@@ -43,7 +49,7 @@ def recording(tmp_user_dir: Path, calls: list[tuple[str, dict]], **overrides: An
 
 
 def test_view_upscales_and_returns_png(fake):
-    img, text = call_tool("pixelorama_view", {})
+    img, _ = call_tool("pixelorama_view", {})
     patch = png_to_patch(img.data)
     assert (patch.width, patch.height) == (32, 32)  # auto_scale(2, 2) == 16
     assert patch.rgba[(0 * 32 + 0) * 4 : 4] == bytes([255, 0, 0, 255])

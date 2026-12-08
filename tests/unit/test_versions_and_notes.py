@@ -9,10 +9,10 @@ from pathlib import Path
 
 import doctor
 import pytest
-
-import pixelorama_mcp
 from conftest import call_tool
 from fake_bridge import EXTENSION_VERSION, FakeBridge, write_discovery
+
+import pixelorama_mcp
 from pixelorama_mcp import client as client_module
 from pixelorama_mcp import launch as launcher
 from pixelorama_mcp import paths, storage

@@ -2,14 +2,11 @@
 
 import json
 import socket
-import threading
 import time
 from pathlib import Path
 
 import pytest
-
 from fake_bridge import DEAD_PID, DropConnection, FakeBridge, write_discovery
-import os
 
 from pixelorama_mcp import launch, paths
 from pixelorama_mcp.client import BridgeClient, pid_alive
@@ -180,7 +177,7 @@ def test_changed_discovery_goes_to_the_new_server(tmp_user_dir):
 
 
 def test_params_are_sent(fake_recording):
-    fake, calls = fake_recording
+    _, calls = fake_recording
     BridgeClient().call("thing", {"a": 1, "b": [2]})
     assert calls == [("thing", {"a": 1, "b": [2]})]
 

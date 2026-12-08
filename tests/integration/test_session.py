@@ -5,9 +5,9 @@ import socket
 import time
 
 import pytest
-
 import win32
 from bridge_helpers import get, put, solid
+
 from pixelorama_mcp import paths
 from pixelorama_mcp.errors import BridgeError
 

@@ -7,9 +7,9 @@ from typing import Any
 
 import doctor
 import pytest
-
 from conftest import call_tool, call_tool_error
 from fake_bridge import FakeBridge
+
 from pixelorama_mcp import launch as launcher
 from pixelorama_mcp import paths, storage
 from pixelorama_mcp.errors import BridgeError

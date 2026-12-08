@@ -64,7 +64,6 @@ def test_undo_and_redo_restore_pixels_and_indices(bridge, indexed_project):
     put(bridge, 0, 0, row(BLACK, WHITE, RED, BLACK), mode="replace")
     first = snapshot(bridge)
     put(bridge, 1, 0, row((250, 0, 0, 255), (10, 10, 10, 255), CLEAR), mode="replace")
-    second = snapshot(bridge)
     assert pixels(bridge, 4) == [BLACK, RED, BLACK, CLEAR]
     assert bridge.call("history.undo")["undone"] == "Claude: draw"
     assert snapshot(bridge) == first
